@@ -1,0 +1,48 @@
+(function () {
+  'use strict';
+  var KEY = 'pc_cart';
+  function load() { try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+  function save(c) { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch (e) {} badge(); }
+  function fa(n) { return String(n).replace(/\d/g, function (d) { return '۰۱۲۳۴۵۶۷۸۹'.charAt(d); }); }
+  function count(c) { var n = 0; for (var i = 0; i < c.length; i++) n += c[i].qty; return n; }
+  function badge() {
+    var n = count(load());
+    var els = document.querySelectorAll('.cart-n');
+    for (var i = 0; i < els.length; i++) { els[i].textContent = fa(n); els[i].hidden = !n; }
+  }
+  function toast(t) {
+    var e = document.createElement('div'); e.className = 'toast-mini'; e.textContent = t; e.setAttribute('role', 'status');
+    document.body.appendChild(e); setTimeout(function () { if (e.parentNode) e.parentNode.removeChild(e); }, 1600);
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('.add') : null;
+    if (!b) return;
+    var c = load(), id = b.getAttribute('data-id'), nm = b.getAttribute('data-name'), f = false;
+    for (var i = 0; i < c.length; i++) if (c[i].id === id) { c[i].qty++; f = true; }
+    if (!f) c.push({ id: id, name: nm, qty: 1 });
+    save(c); toast('به سبد اضافه شد');
+  });
+  function render() {
+    var box = document.getElementById('cartbox'); if (!box) return;
+    var c = load();
+    if (!c.length) { box.innerHTML = '<p class="muted">سبد خرید خالی است.</p><p style="margin-top:12px"><a class="btn-link" href="shop.html">دیدن پت‌شاپ ←</a></p>'; return; }
+    var h = '';
+    for (var i = 0; i < c.length; i++) {
+      h += '<div class="cart-row"><span class="nm"></span><span class="qt"><button type="button" data-a="dec" data-i="' + i + '" aria-label="کم">−</button><b>' + fa(c[i].qty) + '</b><button type="button" data-a="inc" data-i="' + i + '" aria-label="زیاد">+</button></span><button type="button" class="rm" data-a="rm" data-i="' + i + '">حذف</button></div>';
+    }
+    h += '<p class="note-soon" style="margin-top:12px">قیمت و موجودی را کلینیک اعلام می‌کند. ارسال خودکار سفارش به‌زودی فعال می‌شود؛ فعلاً متن سفارش را کپی کنید و به کلینیک بدهید.</p>';
+    h += '<textarea class="cart-text" id="ctext" readonly></textarea><div class="cart-actions"><button type="button" class="btn btn-primary" data-a="copy">کپی متن سفارش</button><a class="btn" href="consult.html">مشاوره و تماس</a><button type="button" class="btn" data-a="clear">خالی کردن سبد</button></div>';
+    box.innerHTML = h;
+    var nm = box.querySelectorAll('.nm'); for (var j = 0; j < nm.length; j++) nm[j].textContent = c[j].name;
+    var t = 'درخواست خرید از پت‌شاپ کلینیک پایدار:\n'; for (var k = 0; k < c.length; k++) t += (k + 1) + '. ' + c[k].name + ' × ' + c[k].qty + '\n';
+    document.getElementById('ctext').value = t;
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-a]') : null; if (!b) return;
+    var a = b.getAttribute('data-a'), i = +b.getAttribute('data-i'), c = load();
+    if (a === 'inc') c[i].qty++; else if (a === 'dec') { c[i].qty = Math.max(1, c[i].qty - 1); } else if (a === 'rm') c.splice(i, 1); else if (a === 'clear') c = [];
+    else if (a === 'copy') { var t = document.getElementById('ctext'); t.select(); try { document.execCommand('copy'); toast('کپی شد'); } catch (e) {} return; }
+    save(c); render();
+  });
+  badge(); render();
+})();

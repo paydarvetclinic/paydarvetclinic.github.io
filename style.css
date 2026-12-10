@@ -1028,6 +1028,39 @@ body::before, body::after { top: -20%; left: -20%; right: -20%; bottom: -20%; }
 .slide { -webkit-flex: none; flex: none; scroll-snap-align: none; }
 .slide img { -webkit-user-drag: none; -webkit-transition: -webkit-transform .35s, opacity .35s; }
 
+.pgrid { display: flex; flex-wrap: wrap; margin: 0 -7px; }
+.pcard, .prod { flex: 1 1 250px; min-width: 0; margin: 7px; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 18px; background: #fff; text-decoration: none; color: inherit; transition: box-shadow .2s, transform .2s; }
+.pcard:hover { box-shadow: 0 8px 22px rgba(20, 88, 138, .15); transform: translateY(-2px); }
+.pimg { aspect-ratio: 4 / 3; overflow: hidden; background: #dcecf7; }
+.pimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pimg.ph { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #e3f2fb, #bcdcf1); }
+.pimg.ph svg { width: 62px; height: 62px; fill: #1b6fa6; opacity: .45; }
+.pcard-body { padding: 14px 16px 16px; display: flex; flex-direction: column; flex: 1 1 auto; }
+.pcard-body h3 { font-size: 18px; font-weight: 800; color: var(--navy); }
+.pcard-body p { font-size: 14.5px; margin-top: 2px; }
+.pcard .go { margin-top: auto; padding-top: 8px; color: var(--blue); font-weight: 700; font-size: 14px; }
+.prods .prod { flex-basis: 220px; }
+.prod .price { color: var(--navy); font-weight: 700; margin: 6px 0 10px; }
+.prod .btn { margin: auto 0 0; padding: 7px 14px; font-size: 14px; }
+.catnav { display: flex; flex-wrap: wrap; margin: 0 -4px; }
+.catnav a { margin: 4px; padding: 6px 16px; border-radius: 999px; background: var(--sky); color: var(--navy); text-decoration: none; font-weight: 700; font-size: 14.5px; }
+.btn-link { display: inline-block; padding: 9px 20px; border-radius: 14px; background: var(--blue); color: #fff; text-decoration: none; font-weight: 700; }
+.article .pimg { margin: 0 0 14px; border-radius: 16px; }
+.article h1 { font-size: clamp(24px, 6vw, 32px); font-weight: 800; margin-bottom: 8px; }
+.shop-teaser { text-align: right; }
+.sec-head { flex-wrap: nowrap; }
+.sec-head .more { text-decoration: none; white-space: nowrap; }
+.step-num { background: var(--sky); color: var(--navy); }
+@media (max-width: 560px) {
+  .pcard, .prods .prod { flex: 1 1 calc(50% - 14px); }
+  .pcard-body { padding: 10px 12px 12px; }
+  .pcard-body h3 { font-size: 15.5px; }
+  .pcard-body p { font-size: 13px; line-height: 1.7; }
+  .pcard .go { font-size: 13px; }
+  .pimg.ph svg { width: 44px; height: 44px; }
+  .prod .btn { width: 100%; }
+}
+
 /* ---- کلینیک پایدار ---- */
 .topbar .brand-mark { background: #fff; border: 1px solid rgba(255,255,255,.5); overflow: hidden; width: 52px; height: 52px; border-radius: 50%; }
 .topbar .brand-mark img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }

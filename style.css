@@ -1049,6 +1049,74 @@ body::before, body::after { top: -20%; left: -20%; right: -20%; bottom: -20%; }
 .article h1 { font-size: clamp(24px, 6vw, 32px); font-weight: 800; margin-bottom: 8px; }
 .shop-teaser { text-align: right; }
 
+/* ---- اصلاح‌های ریز موبایل ---- */
+.topbar .nav a { white-space: nowrap; }
+.topbar .nav a.active { box-shadow: 0 2px 8px rgba(20, 88, 138, .25); }
+.fbar .btn.small { color: var(--navy); background: #fff; border: 1px solid var(--line); padding: 6px 14px; border-radius: 10px; font-weight: 700; }
+@media (max-width: 560px) {
+  .shopf .fld { flex: 1 1 calc(50% - 12px); }
+  .shopf .fld.fq { flex-basis: 100%; }
+  .sd-btn { padding: 0 8px; font-size: 14px; }
+  .sd-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fab { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
+}
+.wrap { padding-bottom: 120px; }
+.pcard-body p { overflow-wrap: anywhere; }
+.pcard .go { padding-top: 6px; }
+@media (min-width: 701px) { .pgrid.prods .prod { flex: 1 1 210px; max-width: calc(33.333% - 14px); } }
+@media (min-width: 1100px) { .pgrid.prods .prod { max-width: calc(25% - 14px); } }
+.prod .btn-primary, .pbtns .btn-primary { border-color: transparent; }
+
+/* ---- هدر مرتب‌تر و منوی منظم ---- */
+.topbar { padding: 14px 16px 12px; }
+.topbar .brand-row.hdr { align-items: center; gap: 12px; }
+.topbar .brand { gap: 14px; }
+.topbar .brand-mark { width: 72px; height: 72px; }
+.topbar .brand-title { align-items: flex-start; line-height: 1.45; }
+.topbar .bt1 { font-size: 15px; font-weight: 700; color: var(--navy); }
+.topbar .bt2 { font-size: 28px; font-weight: 800; color: var(--blue); line-height: 1.25; }
+.hdr-actions { align-items: center; }
+.hbtn { height: 44px; padding: 0 16px; }
+@media (min-width: 701px) and (max-width: 1100px) { .topbar .nav { flex-wrap: wrap; justify-content: center; overflow: visible; border-radius: 22px; } .topbar .nav a:first-child, .topbar .nav a:last-child { margin-inline: 0; } }
+@media (max-width: 700px) {
+  .topbar .nav, .topbar .nav[class] { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; overflow: visible; white-space: normal; border-radius: 20px; padding: 6px; }
+  .topbar .nav a, .topbar .nav a:first-child, .topbar .nav a:last-child { margin: 0; padding: 8px 4px; text-align: center; font-size: 14px; }
+}
+@media (max-width: 560px) {
+  .topbar { padding: 12px 12px 10px; }
+  .topbar .brand { gap: 10px; }
+  .topbar .brand-mark { width: 62px; height: 62px; }
+  .topbar .bt1 { font-size: 12.5px; }
+  .topbar .bt2 { font-size: 22px; }
+  .brand-sub2 { font-size: 11.5px; }
+  .hbtn { width: 42px; height: 42px; padding: 0; justify-content: center; margin-right: 6px; border-radius: 12px; }
+}
+/* ---- فیلتر پت‌شاپ ---- */
+.filters { display: flex; flex-wrap: wrap; margin: 0 -6px; }
+.fld { flex: 1 1 200px; min-width: 0; margin: 6px; position: relative; }
+.fld > label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 3px; font-weight: 700; }
+.fld input[type=search] { width: 100%; height: 44px; box-sizing: border-box; border: 1px solid var(--line); border-radius: 12px; padding: 0 12px; font: inherit; background: #fff; }
+.fq { flex-basis: 260px; }
+.sd-box { position: relative; }
+.sd-btn { width: 100%; height: 44px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: inherit; color: var(--text); padding: 0 12px; cursor: pointer; text-align: right; }
+.sd-btn.set { border-color: var(--blue); background: var(--sky); font-weight: 700; color: var(--navy); }
+.sd-chev { color: var(--muted); margin-right: 8px; }
+.sd-panel { display: none; position: absolute; z-index: 30; top: 48px; right: 0; left: 0; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 10px 28px rgba(20, 88, 138, .2); padding: 8px; }
+.sd-box.open .sd-panel { display: block; }
+.sd-search { width: 100%; box-sizing: border-box; height: 38px; border: 1px solid var(--line); border-radius: 10px; padding: 0 10px; font: inherit; margin-bottom: 6px; }
+.sd-list { list-style: none; margin: 0; padding: 0; max-height: 220px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.sd-list li { padding: 9px 10px; border-radius: 8px; cursor: pointer; }
+.sd-list li:hover, .sd-list li.on { background: var(--sky); color: var(--navy); font-weight: 700; }
+.sd-list li.none { color: var(--muted); cursor: default; }
+.fbar { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+.tagb { align-self: flex-start; background: var(--sky); color: var(--navy); border-radius: 999px; padding: 0 10px; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+.pbtns { display: flex; margin: auto -3px 0; padding-top: 6px; }
+.pbtns .btn { flex: 1 1 auto; margin: 0 3px; padding: 7px 8px; font-size: 14px; }
+.pbtns .btn-primary { flex: 2 1 auto; }
+.prod[hidden] { display: none; }
+.prods .prod { flex: 1 1 230px; max-width: 100%; }
+@media (max-width: 560px) { .prods .prod { flex-basis: calc(50% - 14px); } .pbtns { flex-wrap: wrap; } .pbtns .btn { flex: 1 1 100%; margin: 3px; } .fld { flex-basis: calc(50% - 12px); } .fq { flex-basis: 100%; } }
+
 /* ---- هدر بزرگ‌تر با ورود و سبد خرید ---- */
 .topbar .brand-row.hdr { width: 100%; justify-content: space-between; flex-wrap: nowrap; gap: 10px; }
 .topbar .brand { gap: 12px; flex: 1 1 auto; min-width: 0; }

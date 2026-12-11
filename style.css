@@ -1407,6 +1407,7 @@ h2, .card h2, .sec-head h2 { color: #17406f; }
 .soon-banner .btn { color: #17406f; }
 :focus-visible { outline: 3px solid #1f5ea6; outline-offset: 2px; }
 .soon-banner h1, .soon-banner h2, .card.soon-banner h2 { color: #fff !important; }
+.card.topbar:not(.compact), .prod, .pcard, .quick, .consult, .tile, .loginbox, .ticker { background-color: var(--surface) !important; }
 
 /* ---- دکمهٔ مشاوره آبی + اسم انگلیسی + هدر بزرگ‌تر در تبلت و لپ‌تاپ ---- */
 .fab { background: #1f5ea6 !important; box-shadow: 0 8px 20px rgba(23, 64, 111, .45) !important; }

@@ -1435,3 +1435,11 @@ h2, .card h2, .sec-head h2 { color: #17406f; }
 /* ---- Coming Soon بزرگ‌تر و قرمز ---- */
 .soon-badge { background: #fff !important; color: #dc2626 !important; font-size: 21px !important; padding: 7px 26px !important; letter-spacing: .12em; box-shadow: 0 6px 16px rgba(220, 38, 38, .35); border: 2px solid #dc2626; margin-bottom: 12px !important; }
 @media (min-width: 700px) { .soon-badge { font-size: 26px !important; padding: 9px 34px !important; } }
+
+/* ---- پوستر به‌زودی ---- */
+.soon-art { display: flex !important; justify-content: center; margin: 0 auto 14px !important; width: 100%; max-width: 420px; height: auto !important; flex: none !important; }
+.soon-art > img.soon-poster { height: auto !important; object-fit: contain; aspect-ratio: 1 / 1; }
+.soon-poster { display: block; width: 100%; height: auto; border-radius: 22px; border: 3px solid #fff; box-shadow: 0 10px 28px rgba(0, 0, 0, .28); }
+.soon-banner { flex-direction: column; align-items: center; text-align: center; }
+.soon-banner .soon-text { margin: 0 !important; max-width: 640px; }
+.soon-banner .soon-btns { justify-content: center; }

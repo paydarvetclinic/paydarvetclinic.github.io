@@ -156,3 +156,29 @@
     window.location.href = 'opening.html';
   });
 })();
+
+/* pawDeco: چند پنجهٔ تصادفی (پررنگ و کم‌رنگ) داخل باکس‌های سفید */
+(function () {
+  var cards = document.querySelectorAll('.card');
+  var PAW = '<ellipse cx="12" cy="16" rx="5.2" ry="4.2"/><circle cx="5" cy="11" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="19" cy="11" r="2.3"/>';
+  var COLORS = ['#6d28d9', '#7c3aed', '#1f2937', '#64748b', '#be185d', '#3b82f6'];
+  function r(a, b) { return a + Math.random() * (b - a); }
+  for (var i = 0; i < cards.length; i++) {
+    var cd = cards[i];
+    if (cd.matches && cd.matches('.topbar,.soon-banner,.gallery-card')) continue;
+    var h = cd.offsetHeight || 200, n = Math.max(5, Math.min(9, Math.round(h / 140) + 2));
+    for (var k = 0; k < n; k++) {
+      var w = Math.round(r(20, 46)), o1 = r(0.04, 0.12), o2 = o1 + r(0.08, 0.2);
+      var s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('aria-hidden', 'true'); s.setAttribute('class', 'paw-deco'); s.setAttribute('focusable', 'false');
+      s.innerHTML = PAW;
+      s.style.fill = COLORS[Math.floor(Math.random() * COLORS.length)];
+      s.style.width = w + 'px';
+      s.style.top = r(2, 88) + '%'; s.style.left = r(2, 90) + '%';
+      s.style.transform = 'rotate(' + Math.round(r(-40, 40)) + 'deg)';
+      s.style.setProperty('--o1', o1.toFixed(2)); s.style.setProperty('--o2', o2.toFixed(2));
+      s.style.setProperty('--d', r(4, 9).toFixed(1) + 's'); s.style.setProperty('--dl', (-r(0, 6)).toFixed(1) + 's');
+      cd.insertBefore(s, cd.firstChild);
+    }
+  }
+})();

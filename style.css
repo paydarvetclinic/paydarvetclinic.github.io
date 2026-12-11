@@ -1313,3 +1313,17 @@ body::before { background: radial-gradient(40% 32% at 14% 20%, rgba(42,155,216,.
 .soon-bar .sb-x { flex: none; margin-right: 8px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(255,255,255,.22); color: #fff; font-size: 18px; line-height: 24px; cursor: pointer; padding: 0; }
 @media (max-width: 560px) { .soon-bar { padding: 6px 8px; } .soon-bar .sb-text { font-size: 12px; } .soon-bar .sb-tag { font-size: 12px; margin-left: 6px; } }
 @media (prefers-reduced-motion: reduce) { .soon-bar { transition: none; } .soon-bar .sb-tag { animation: none; } }
+
+/* ---- فونت یکان بخ برای تیتر و دکمه‌ها ---- */
+@font-face { font-family: "Yekan Bakh"; src: url("fonts/YekanBakh.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+h1, h2, h3, .btn, .hbtn, .fab, .nav a, .bt1, .bt2, .sb-tag, .soon-badge, .step h3, .quick-text strong, .do-text strong, .consult-main, .consult-opt, .go, .price, .tagb, .foot-contact, .btn-link, .more, .more-link, .sd-btn, .soc-name, .cart-n, .brand-role { font-family: "Yekan Bakh", var(--font); }
+/* ---- بنر قابل کلیک ---- */
+.soon-banner:not(.op-hero) { cursor: pointer; }
+.soon-more { display: inline-block; margin-bottom: 8px; color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.soon-bar a.sb-text { color: #fff; text-decoration: none; }
+.soon-bar a.sb-text:hover { text-decoration: underline; }
+.op-hero { text-align: center; }
+.op-hero .soon-text { margin-right: 0; flex-basis: 100%; }
+.op-hero h1 { color: #fff; font-size: clamp(26px, 6vw, 38px); font-weight: 800; margin: 4px 0; }
+.op-hero p { font-size: 16px; max-width: 640px; margin: 8px auto 0; }
+.op-f { align-items: flex-start; }

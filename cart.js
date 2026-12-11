@@ -147,3 +147,12 @@
   document.addEventListener('touchstart', onOut, true);
   document.addEventListener('mousedown', onOut, true);
 })();
+
+/* openingLink: کلیک روی بنر (جز دکمه‌ها و لینک‌ها) صفحهٔ افتتاح را باز می‌کند */
+(function () {
+  var b = document.querySelector('.soon-banner:not(.op-hero)'); if (!b) return;
+  b.addEventListener('click', function (e) {
+    if (e.target.closest && e.target.closest('a,button')) return;
+    window.location.href = 'opening.html';
+  });
+})();

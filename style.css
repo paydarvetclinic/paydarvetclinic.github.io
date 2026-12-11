@@ -1394,7 +1394,7 @@ body::before { background: radial-gradient(40% 32% at 12% 18%, rgba(124,58,237,.
 .card.shopf { z-index: 5; }
 .paw-deco { position: absolute; z-index: -1; pointer-events: none; height: auto; opacity: var(--o1, .1); animation: pawfade var(--d, 6s) ease-in-out var(--dl, 0s) infinite alternate; }
 @keyframes pawfade { from { opacity: var(--o1, .08); } to { opacity: var(--o2, .22); } }
-@media (prefers-reduced-motion: reduce) { .paw-deco { animation: none; opacity: var(--o2, .14); } }
+
 .hero h1 .accent { -webkit-background-clip: text !important; background-clip: text !important; -webkit-text-fill-color: transparent; }
 
 /* عنوان صفحه: باکس سفید با پنجه‌های رنگی */

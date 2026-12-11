@@ -1337,8 +1337,13 @@ h1, h2, h3, .btn, .hbtn, .fab, .nav a, .bt1, .bt2, .sb-tag, .soon-badge, .step h
 /* ---- دکمهٔ مشاورهٔ گرد با آیکن هدست ---- */
 .fab { width: 58px !important; height: 58px !important; min-width: 0 !important; padding: 0 !important; border-radius: 50% !important; display: flex !important; align-items: center; justify-content: center; gap: 0 !important; }
 .fab svg { width: 29px !important; height: 29px !important; stroke: #fff; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.fab::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2px solid rgba(255, 138, 61, .55); animation: fabring 2.6s ease-out infinite; pointer-events: none; }
 @keyframes fabring { 0% { transform: scale(.88); opacity: .9; } 100% { transform: scale(1.28); opacity: 0; } }
 @media (max-width: 560px) { .fab { width: 52px !important; height: 52px !important; } .fab svg { width: 26px !important; height: 26px !important; } }
 @media (prefers-reduced-motion: reduce) { .fab::after { animation: none; opacity: .5; } }
 .soon-bar { margin-top: -6px !important; }
+
+/* ---- دکمهٔ مشاورهٔ سبز با حلقهٔ تپنده ---- */
+.fab { overflow: visible !important; background: linear-gradient(135deg, #4ade80 0%, #16a34a 55%, #0f7a43 100%) !important; border: 2px solid #fff !important; box-shadow: 0 8px 20px rgba(22, 163, 74, .5) !important; }
+.fab::before, .fab::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 2.5px solid rgba(22, 163, 74, .65); pointer-events: none; animation: fabring 2.4s ease-out infinite; }
+.fab::after { animation-delay: 1.2s; }
+@media (prefers-reduced-motion: reduce) { .fab::before, .fab::after { animation: none; opacity: .45; } }

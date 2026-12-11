@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://paydarvetclinic.github.io/sitemap.xml
+Sitemap: https://paydarvet.ir/sitemap.xml

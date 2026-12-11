@@ -1401,3 +1401,8 @@ body::before { background: radial-gradient(40% 32% at 12% 18%, rgba(124,58,237,.
 .panel, .card.panel { background: linear-gradient(90deg,#7c3aed,#c026d3,#ec4899) top/100% 4px no-repeat, var(--surface) !important; border: 1.5px solid #b9a2f7 !important; box-shadow: 0 10px 26px rgba(124,58,237,.16) !important; }
 .panel h1, .panel h2, .panel-head h1 { color: #4c1d95 !important; }
 .panel p, .panel-head p { color: #475569 !important; }
+
+/* قاب رنگی به جای هاله دور باکس‌ها */
+.panel { position: relative; isolation: isolate; }
+.card, .panel, .card.panel, .card:not(.panel):not(.soon-banner):not(.topbar):not(.gallery-card), .card.panel, .card.soon-banner, .card.topbar { box-shadow: none !important; }
+.card, .panel, .card.panel { border: 2px solid #8b5cf6 !important; }

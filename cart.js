@@ -159,7 +159,7 @@
 
 /* pawDeco: چند پنجهٔ تصادفی (پررنگ و کم‌رنگ) داخل باکس‌های سفید */
 (function () {
-  var cards = document.querySelectorAll('.card');
+  var cards = document.querySelectorAll('.card,.panel');
   var PAW = '<ellipse cx="12" cy="16" rx="5.2" ry="4.2"/><circle cx="5" cy="11" r="2.3"/><circle cx="9.5" cy="6" r="2.3"/><circle cx="14.5" cy="6" r="2.3"/><circle cx="19" cy="11" r="2.3"/>';
   var COLORS = ['#6d28d9', '#7c3aed', '#1f2937', '#64748b', '#be185d', '#3b82f6'];
   function r(a, b) { return a + Math.random() * (b - a); }

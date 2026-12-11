@@ -125,7 +125,7 @@
     bar.hidden = false;
     setTimeout(function () { bar.className += ' on'; }, 30);
   }
-  bar.querySelector('.sb-x').addEventListener('click', function () { closed = true; set(K2); bar.className = bar.className.replace(' on', ''); setTimeout(function () { bar.hidden = true; }, 500); });
+  bar.querySelector('.sb-x').addEventListener('click', function (e) { e.stopPropagation(); closed = true; set(K2); bar.className = bar.className.replace(' on', ''); setTimeout(function () { bar.hidden = true; }, 520); });
   var banner = document.querySelector('.soon-banner');
   if (!banner) { showBar(); return; }
   if (get(K1)) { banner.parentNode.removeChild(banner); showBar(); return; }

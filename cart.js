@@ -46,3 +46,15 @@
   });
   badge(); render();
 })();
+
+/* navScroll: صفحهٔ فعلی در منوی کشیدنی دیده شود */
+(function () {
+  function go() {
+    var n = document.querySelector('.topbar .nav'), a = n && n.querySelector('a.active');
+    if (!n || !a || n.scrollWidth <= n.clientWidth + 2) return;
+    var target = a.offsetLeft - (n.clientWidth - a.offsetWidth) / 2;
+    try { n.scrollLeft = target; } catch (e) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
+  window.addEventListener('load', go);
+})();

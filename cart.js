@@ -112,3 +112,38 @@
   document.addEventListener('mouseup', function () { down = false; st.style.cursor = ''; });
   document.addEventListener('mousemove', function (e) { if (down) st.scrollLeft = s0 - (e.clientX - sx); });
 })();
+
+/* soonBar: بنر «به‌زودی» با لمس بیرون از آن جمع می‌شود و به نوار بالای صفحه تبدیل می‌شود */
+(function () {
+  var bar = document.getElementById('soonBar'); if (!bar) return;
+  var K1 = 'pv_soon_dismissed', K2 = 'pv_soon_closed';
+  function get(k) { try { return sessionStorage.getItem(k) === '1'; } catch (e) { return false; } }
+  function set(k) { try { sessionStorage.setItem(k, '1'); } catch (e) {} }
+  var closed = get(K2);
+  function showBar() {
+    if (closed) return;
+    bar.hidden = false;
+    setTimeout(function () { bar.className += ' on'; }, 30);
+  }
+  bar.querySelector('.sb-x').addEventListener('click', function () { closed = true; set(K2); bar.className = bar.className.replace(' on', ''); setTimeout(function () { bar.hidden = true; }, 500); });
+  var banner = document.querySelector('.soon-banner');
+  if (!banner) { showBar(); return; }
+  if (get(K1)) { banner.parentNode.removeChild(banner); showBar(); return; }
+  var done = false;
+  function collapse() {
+    if (done) return; done = true; set(K1);
+    document.removeEventListener('pointerdown', onOut, true); document.removeEventListener('touchstart', onOut, true); document.removeEventListener('mousedown', onOut, true);
+    var gap = 0; try { gap = parseFloat(getComputedStyle(banner.parentNode).rowGap) || 0; } catch (e) {}
+    var st = banner.style, h = banner.offsetHeight;
+    st.transition = 'none'; st.maxHeight = h + 'px'; st.overflow = 'hidden';
+    void banner.offsetHeight;
+    st.transition = 'max-height .55s ease, opacity .45s ease, transform .55s ease, margin .55s ease, padding .55s ease';
+    st.maxHeight = '0px'; st.opacity = '0'; st.transform = 'translateY(-24px) scale(.96)'; st.paddingTop = '0'; st.paddingBottom = '0'; st.marginBottom = (-gap) + 'px'; st.borderWidth = '0';
+    showBar();
+    setTimeout(function () { if (banner.parentNode) banner.parentNode.removeChild(banner); }, 650);
+  }
+  function onOut(e) { if (banner.contains(e.target) || bar.contains(e.target)) return; collapse(); }
+  document.addEventListener('pointerdown', onOut, true);
+  document.addEventListener('touchstart', onOut, true);
+  document.addEventListener('mousedown', onOut, true);
+})();

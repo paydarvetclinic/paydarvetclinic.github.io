@@ -1303,3 +1303,13 @@ body::before { background: radial-gradient(40% 32% at 14% 20%, rgba(42,155,216,.
   .topbar .nav a { font-size: 13.5px; padding: 6px 11px; }
   .foot-copy { font-size: 12.5px; }
 }
+
+/* ---- نوار به‌زودی (بالای صفحه) ---- */
+.soon-bar { position: sticky; top: 0; z-index: 70; display: flex; align-items: center; justify-content: center; padding: 7px 12px; background: linear-gradient(90deg, #7c3aed 0%, #c026d3 50%, #ec4899 100%); color: #fff; box-shadow: 0 4px 16px rgba(124, 58, 237, .35); transform: translateY(-100%); transition: transform .5s cubic-bezier(.2,.8,.2,1); }
+.soon-bar[hidden] { display: none; }
+.soon-bar.on { transform: none; }
+.soon-bar .sb-tag { flex: none; margin-left: 10px; padding: 1px 12px; border-radius: 999px; background: #fff; color: #9d1fa8; font-weight: 800; font-size: 13px; animation: soonpulse 2.6s ease-in-out infinite; }
+.soon-bar .sb-text { font-size: 13.5px; line-height: 1.6; text-align: center; }
+.soon-bar .sb-x { flex: none; margin-right: 8px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(255,255,255,.22); color: #fff; font-size: 18px; line-height: 24px; cursor: pointer; padding: 0; }
+@media (max-width: 560px) { .soon-bar { padding: 6px 8px; } .soon-bar .sb-text { font-size: 12px; } .soon-bar .sb-tag { font-size: 12px; margin-left: 6px; } }
+@media (prefers-reduced-motion: reduce) { .soon-bar { transition: none; } .soon-bar .sb-tag { animation: none; } }

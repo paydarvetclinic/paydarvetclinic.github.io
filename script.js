@@ -216,7 +216,10 @@
   var gal = document.getElementById('galTrack');
   if (!gal) return;
 
-  var slides = Array.prototype.slice.call(gal.querySelectorAll('.slide'));
+  var orig = Array.prototype.slice.call(gal.querySelectorAll('.slide'));
+  var N = orig.length;
+  function cl(s) { var c = s.cloneNode(true); c.setAttribute('aria-hidden', 'true'); var im = c.querySelector('img'); if (im) im.removeAttribute('loading'); return c; }
+  var slides = orig.map(cl).concat(orig, orig.map(cl));
   var inner = document.createElement('div');
   inner.className = 'gal-inner';
   for (var r = slides.length - 1; r >= 0; r--) inner.appendChild(slides[r]);
@@ -247,13 +250,14 @@
 
   function setActive(i) {
     active = i;
+    var di = ((i % N) + N) % N;
     for (var k = 0; k < slides.length; k++) {
-      var on = k === i;
-      if (on) slides[k].classList.add('is-active'); else slides[k].classList.remove('is-active');
-      if (dots[k]) {
-        if (on) dots[k].classList.add('on'); else dots[k].classList.remove('on');
-        dots[k].setAttribute('aria-current', on ? 'true' : 'false');
-      }
+      if (k === i) slides[k].classList.add('is-active'); else slides[k].classList.remove('is-active');
+    }
+    for (var d = 0; d < dots.length; d++) {
+      var on = d === di;
+      if (on) dots[d].classList.add('on'); else dots[d].classList.remove('on');
+      dots[d].setAttribute('aria-current', on ? 'true' : 'false');
     }
   }
 
@@ -266,10 +270,18 @@
     return best;
   }
 
+  var recTimer = null;
+  function recenter() {
+    if (dragging) return;
+    if (active >= 2 * N) { setActive(active - N); setX(xFor(active), false); }
+    else if (active < N) { setActive(active + N); setX(xFor(active), false); }
+  }
   function goTo(i, animate) {
     i = Math.max(0, Math.min(slides.length - 1, i));
     setActive(i);
     setX(xFor(i), animate !== false);
+    clearTimeout(recTimer);
+    recTimer = setTimeout(recenter, animate !== false && !reduce ? 560 : 0);
   }
 
   // عرض هر اسلاید و کل ردیف را از نسبت تصویر حساب می‌کنیم (مرورگر قدیمی عرض صفر نمی‌دهد)
@@ -288,12 +300,7 @@
     inner.style.width = total + 'px';
   }
 
-  function step(dir) {
-    var n = active + dir;
-    if (n >= slides.length) { goTo(0, false); return; }
-    if (n < 0) { goTo(slides.length - 1, false); return; }
-    goTo(n);
-  }
+  function step(dir) { goTo(active + dir); }
 
   function start() {
     if (reduce || timer) return;
@@ -311,7 +318,7 @@
 
   if (next) next.addEventListener('click', function () { pause(); step(1); });
   if (prev) prev.addEventListener('click', function () { pause(); step(-1); });
-  dots.forEach(function (d, i) { d.addEventListener('click', function () { pause(); goTo(i); }); });
+  dots.forEach(function (d, i) { d.addEventListener('click', function () { pause(); var cur0 = ((active % N) + N) % N; goTo(active + (i - cur0)); }); });
 
   // کشیدن با انگشت یا ماوس
   var sx = 0, sy = 0, sx0 = 0, moved = false, decided = false, horiz = false;
@@ -363,8 +370,8 @@
 
   function relayout() { sizeSlides(); goTo(active, false); }
   sizeSlides();
-  setActive(0);
-  goTo(0, false);
+  setActive(N);
+  goTo(N, false);
   window.addEventListener('load', relayout);
   window.addEventListener('resize', relayout);
   window.addEventListener('orientationchange', function () { setTimeout(relayout, 250); });

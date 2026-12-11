@@ -1368,3 +1368,42 @@ h1, h2, h3, .btn, .hbtn, .fab, .nav a, .bt1, .bt2, .sb-tag, .soon-badge, .step h
 .soon-bar { background: linear-gradient(90deg, #14588a 0%, #2a9bd8 55%, #22c1c3 100%) !important; box-shadow: 0 6px 18px rgba(20, 88, 138, .3) !important; }
 .sb-tag { color: #14588a !important; }
 .sb-x { background: rgba(10, 40, 70, .55) !important; }
+
+/* ---- تم آرام آبی (طبق دستور): یک رنگ آبی، زمینه خاکستری-آبی، سایه نرم ---- */
+:root { --bg: #eef1f5; --surface: #ffffff; --text: #1b2531; --muted: #586678; --blue: #1f5ea6; --navy: #17406f; --sky: #dbe7f5; --line: #d3dbe5; --leaf: #1f5ea6; --sun: #d98a1a; --radius: 20px; --shadow: 0 8px 28px rgba(23, 64, 111, .10); }
+body { background: var(--bg) !important; color: var(--text); }
+body::after { display: none !important; }
+body::before { background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22560%22 height=%22560%22%3E%3Cg fill=%22%231f5ea6%22 opacity=%22.06%22%3E%3Cg transform=%22translate%2870 90%29 rotate%28-14%29 scale%282.2%29%22%3E%3Cellipse cx=%2212%22 cy=%2216%22 rx=%225.2%22 ry=%224.2%22/%3E%3Ccircle cx=%225%22 cy=%2211%22 r=%222.3%22/%3E%3Ccircle cx=%229.5%22 cy=%226%22 r=%222.3%22/%3E%3Ccircle cx=%2214.5%22 cy=%226%22 r=%222.3%22/%3E%3Ccircle cx=%2219%22 cy=%2211%22 r=%222.3%22/%3E%3C/g%3E%3Cg transform=%22translate%28400 330%29 rotate%2818%29 scale%282.6%29%22%3E%3Cellipse cx=%2212%22 cy=%2216%22 rx=%225.2%22 ry=%224.2%22/%3E%3Ccircle cx=%225%22 cy=%2211%22 r=%222.3%22/%3E%3Ccircle cx=%229.5%22 cy=%226%22 r=%222.3%22/%3E%3Ccircle cx=%2214.5%22 cy=%226%22 r=%222.3%22/%3E%3Ccircle cx=%2219%22 cy=%2211%22 r=%222.3%22/%3E%3C/g%3E%3C/g%3E%3Cg fill=%22%235f9fe6%22 opacity=%22.07%22%3E%3Cg transform=%22translate%28250 400%29 rotate%288%29 scale%281.8%29%22%3E%3Cellipse cx=%2212%22 cy=%2216%22 rx=%225.2%22 ry=%224.2%22/%3E%3Ccircle cx=%225%22 cy=%2211%22 r=%222.3%22/%3E%3Ccircle cx=%229.5%22 cy=%226%22 r=%222.3%22/%3E%3Ccircle cx=%2214.5%22 cy=%226%22 r=%222.3%22/%3E%3Ccircle cx=%2219%22 cy=%2211%22 r=%222.3%22/%3E%3C/g%3E%3C/g%3E%3Cg fill=%22%23e58aa0%22 opacity=%22.10%22%3E%3Cpath transform=%22translate%28300 90%29 scale%282.4%29%22 d=%22M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.4 12 21 12 21z%22/%3E%3Cpath transform=%22translate%2860 380%29 scale%281.7%29%22 d=%22M12 21s-7-4.6-9.3-9A5.2 5.2 0 0 1 12 6.6 5.2 5.2 0 0 1 21.3 12C19 16.4 12 21 12 21z%22/%3E%3C/g%3E%3C/svg%3E") repeat !important; inset: 0 !important; opacity: 1 !important; animation: none !important; filter: none !important; }
+.card, .pcard, .prod, .quick, .ticker, .consult, .loginbox, .tile, .panel { border: 1px solid var(--line) !important; border-radius: 20px; }
+.card, .card.panel, .card.topbar, .panel { box-shadow: var(--shadow) !important; }
+.card.topbar { border-radius: 24px; }
+h2, .card h2, .sec-head h2 { color: #17406f; }
+.panel h1, .panel h2, .panel-head h1 { color: #17406f !important; }
+.panel h2::after, .sec-head h2::after { background: #1f5ea6 !important; }
+.hero h1 .accent { background: none !important; -webkit-text-fill-color: #1f5ea6; color: #1f5ea6 !important; }
+.btn { border-radius: 12px; }
+.btn-primary, .btn-link, .foot-contact, .hbtn.cart, .nav a.active, .nav a.active:hover, .consult-main { background: #1f5ea6 !important; color: #fff !important; box-shadow: none !important; }
+.add.btn-primary, .prod .btn-primary { background: #1f5ea6 !important; box-shadow: none !important; }
+.btn-primary:hover { filter: brightness(1.06); }
+.price { color: #17406f !important; }
+.step-num { background: #1f5ea6 !important; color: #fff !important; }
+.do-list .icon, .quick .icon, .tile .ico, .consult-ico { background: #dbe7f5 !important; }
+.icon svg, .quick .icon svg, .do-list .icon svg { stroke: #1f5ea6; }
+.pimg.ph { background: #dbe7f5; }
+.pimg.ph svg { fill: #1f5ea6; opacity: .35; }
+.nav { background: #eef1f5 !important; }
+.hbtn { background: #dbe7f5; color: #17406f; }
+.tagb, .catnav a { background: #dbe7f5; color: #17406f; border: 1px solid #c3d5ea; }
+.more, .more-link, .go, .pcard .go { color: #1f5ea6 !important; }
+.sd-btn.set { border-color: #1f5ea6 !important; background: #dbe7f5; color: #17406f; }
+.sd-list li:hover, .sd-list li.on { background: #dbe7f5; color: #17406f; }
+.note-soon { background: #dbe7f5; color: #17406f; }
+.ticker { background: #eef1f5 !important; border-color: #d3dbe5 !important; }
+.fld > label { color: #17406f; }
+.site-footer { background: none !important; border-top: 1px solid var(--line); }
+.soon-banner, .soon-banner:not(.op-hero) { background: #17406f !important; border-color: #17406f !important; border-radius: 24px; }
+.soon-bar { background: #17406f !important; box-shadow: 0 6px 18px rgba(23, 64, 111, .25) !important; }
+.sb-tag { color: #17406f !important; }
+.soon-banner .btn { color: #17406f; }
+:focus-visible { outline: 3px solid #1f5ea6; outline-offset: 2px; }
+.soon-banner h1, .soon-banner h2, .card.soon-banner h2 { color: #fff !important; }

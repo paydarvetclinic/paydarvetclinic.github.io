@@ -58,3 +58,26 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
   window.addEventListener('load', go);
 })();
+
+/* revealOn: ظاهر شدن نرم بخش‌ها هنگام باز شدن صفحه و اسکرول */
+(function () {
+  var root = document.documentElement;
+  if (root.className.indexOf('rv-on') < 0) return;
+  function show(el) { el.className += ' in'; }
+  try {
+    var main = document.querySelector('main'); if (!main || !('IntersectionObserver' in window)) { root.className = root.className.replace(' rv-on', ''); return; }
+    var tops = [].slice.call(main.children);
+    var nested = [].slice.call(main.querySelectorAll('.pgrid > *, .quick-grid > .quick, .steps > .step, .svc-list > .svc, .do-list > li, .catnav > a'));
+    var all = tops.concat(nested.filter(function (e) { return tops.indexOf(e) < 0; }));
+    nested.forEach(function (e) { e.className += ' rvn'; });
+    function grp(e) { var p = e.parentNode, i = 0, n = e; while ((n = n.previousElementSibling)) i++; return Math.min(i, 8); }
+    all.forEach(function (e) { e.style.setProperty('--d', (grp(e) * 0.07) + 's'); });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { if (en.isIntersecting) { show(en.target); io.unobserve(en.target); } });
+    }, { threshold: 0.08, rootMargin: '0px 0px -30px 0px' });
+    all.forEach(function (e) { io.observe(e); });
+    root.className += ' rv-ready';
+    // اگر چیزی از قلم افتاد، بعد از چند ثانیه همه را نشان بده
+    setTimeout(function () { all.forEach(function (e) { if (e.className.indexOf(' in') < 0) show(e); }); }, 6000);
+  } catch (err) { root.className = root.className.replace(' rv-on', ''); }
+})();

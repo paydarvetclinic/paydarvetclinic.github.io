@@ -60,7 +60,7 @@
       var an = it.getAttribute('data-animal');
       var ok = (!c || it.getAttribute('data-cat') === c) && (!b || it.getAttribute('data-brand') === b) &&
         (!a || an === a || an.indexOf(a) >= 0) && (!t || norm(it.getAttribute('data-q')).indexOf(t) >= 0);
-      it.hidden = !ok; if (ok) n++;
+      it.hidden = !ok; if (ok) { n++; if (it.className.indexOf(' in') < 0) it.className += ' in'; }
     });
     empty.hidden = n > 0; count.textContent = fa(n) + ' محصول';
   }

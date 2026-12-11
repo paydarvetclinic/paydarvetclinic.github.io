@@ -1431,3 +1431,7 @@ h2, .card h2, .sec-head h2 { color: #17406f; }
   .topbar .bt3 { font-size: 15px; }
   .nav a { font-size: 17px !important; padding: 11px 14px !important; white-space: nowrap; }
 }
+
+/* ---- Coming Soon بزرگ‌تر و قرمز ---- */
+.soon-badge { background: #dc2626 !important; color: #fff !important; font-size: 21px !important; padding: 7px 26px !important; letter-spacing: .12em; box-shadow: 0 6px 16px rgba(220, 38, 38, .45); border: 2px solid #fff; margin-bottom: 12px !important; }
+@media (min-width: 700px) { .soon-badge { font-size: 26px !important; padding: 9px 34px !important; } }

@@ -105,7 +105,19 @@
   start();
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(st);
   document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
-  if (!reduce) setInterval(function () { if (!paused && visible && !document.hidden) st.scrollLeft = st.scrollLeft - 1; }, 24);
+  // حرکت پله‌ای: هر حرکت حداکثر ۱ ثانیه، بعد مکث کوتاه و دوباره حرکت
+  function stepOnce() {
+    var c = st.querySelector('.pcard'); if (!c) return;
+    var d = c.getBoundingClientRect().width + 14, from = st.scrollLeft, t0 = null, dur = 900;
+    function f(ts) {
+      if (t0 === null) t0 = ts;
+      var k = Math.min(1, (ts - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      st.scrollLeft = from - d * e;
+      if (k < 1 && !paused) requestAnimationFrame(f);
+    }
+    requestAnimationFrame(f);
+  }
+  setInterval(function () { if (!paused && visible && !document.hidden) stepOnce(); }, 2600);
   // کشیدن با ماوس
   var down = false, sx = 0, s0 = 0;
   st.addEventListener('mousedown', function (e) { down = true; sx = e.clientX; s0 = st.scrollLeft; st.style.cursor = 'grabbing'; });

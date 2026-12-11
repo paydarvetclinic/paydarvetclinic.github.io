@@ -81,3 +81,34 @@
     setTimeout(function () { all.forEach(function (e) { if (e.className.indexOf(' in') < 0) show(e); }); }, 6000);
   } catch (err) { root.className = root.className.replace(' rv-on', ''); }
 })();
+
+/* deptStrip: نوار بخش‌ها؛ اسکرول دستی و حرکت خودکار بی‌پایان */
+(function () {
+  var st = document.getElementById('deptStrip'); if (!st) return;
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var w = 0, view = 0, paused = false, resumeT = null, visible = true, busy = false;
+  function measure() { w = st.scrollWidth / 3; view = st.clientWidth; }
+  function start() { measure(); st.scrollLeft = 2 * w - view; }
+  function wrap() {
+    if (busy || !w) return; busy = true;
+    var x = st.scrollLeft;
+    if (x < w - view + 2) st.scrollLeft = x + w; else if (x > 2 * w - view + 2) st.scrollLeft = x - w;
+    busy = false;
+  }
+  function pause() { paused = true; clearTimeout(resumeT); resumeT = setTimeout(function () { paused = false; }, 2800); }
+  ['touchstart', 'mousedown', 'wheel', 'keydown', 'focusin'].forEach(function (ev) { st.addEventListener(ev, pause, { passive: true }); });
+  st.addEventListener('mouseenter', function () { paused = true; clearTimeout(resumeT); });
+  st.addEventListener('mouseleave', function () { clearTimeout(resumeT); resumeT = setTimeout(function () { paused = false; }, 600); });
+  st.addEventListener('scroll', wrap, { passive: true });
+  window.addEventListener('resize', function () { var r = st.scrollLeft / (w || 1); measure(); st.scrollLeft = r * w; });
+  window.addEventListener('load', start);
+  start();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; }).observe(st);
+  document.addEventListener('visibilitychange', function () { visible = !document.hidden; });
+  if (!reduce) setInterval(function () { if (!paused && visible && !document.hidden) st.scrollLeft = st.scrollLeft - 1; }, 24);
+  // کشیدن با ماوس
+  var down = false, sx = 0, s0 = 0;
+  st.addEventListener('mousedown', function (e) { down = true; sx = e.clientX; s0 = st.scrollLeft; st.style.cursor = 'grabbing'; });
+  document.addEventListener('mouseup', function () { down = false; st.style.cursor = ''; });
+  document.addEventListener('mousemove', function (e) { if (down) st.scrollLeft = s0 - (e.clientX - sx); });
+})();

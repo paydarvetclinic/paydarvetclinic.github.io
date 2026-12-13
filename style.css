@@ -1447,3 +1447,23 @@ h2, .card h2, .sec-head h2 { color: #17406f; }
 /* ---- عکس مقاله‌ها: کامل و بدون برش ---- */
 .article .pimg { aspect-ratio: auto; max-width: 460px; margin: 0 auto 16px; border-radius: 20px; border: 1px solid var(--line); }
 .article .pimg img { height: auto; object-fit: contain; }
+
+/* ---- نوبت‌دهی نمایشی ---- */
+.bk-row, .bk-days, .bk-slots { display: flex; gap: 8px; margin: 8px 0 16px; }
+.bk-row { flex-wrap: wrap; }
+.bk-days { overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+.bk-slots { flex-wrap: wrap; }
+.bk-chip, .bk-day, .bk-slot { font: inherit; font-family: "Yekan Bakh", var(--font); cursor: pointer; border: 1.5px solid var(--line); background: var(--surface); color: #17406f; border-radius: 14px; transition: background-color .15s, color .15s, border-color .15s; }
+.bk-chip { padding: 10px 16px; font-weight: 700; }
+.bk-day { flex: 0 0 auto; min-width: 74px; padding: 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.bk-wd { font-weight: 800; font-size: 14px; } .bk-dn { font-size: 13px; color: var(--muted); }
+.bk-slot { padding: 9px 0; min-width: 72px; flex: 0 0 calc(25% - 6px); font-weight: 700; text-align: center; }
+.bk-chip.on, .bk-day.on, .bk-slot.on { background: #1f5ea6; border-color: #1f5ea6; color: #fff; }
+.bk-day.on .bk-dn { color: #dbe7f5; }
+.bk-slot.off { background: #eef1f5; color: #9aa6b4; text-decoration: line-through; cursor: not-allowed; }
+.bk-sum { font-weight: 800; color: #17406f; margin: 4px 0 10px; min-height: 1.6em; }
+.bk-form .fld { margin: 10px 0; }
+.bk-form input { width: 100%; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; background: #fff; }
+.bk-form input:focus-visible { outline: 3px solid #1f5ea6; outline-offset: 1px; }
+.bk-form .btn { margin-top: 8px; width: 100%; }
+@media (min-width: 700px) { .bk-slot { flex: 0 0 calc(12.5% - 8px); } .bk-form .btn { width: auto; } .bk-form { max-width: 520px; } }

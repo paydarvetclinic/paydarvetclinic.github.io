@@ -1467,3 +1467,7 @@ h2, .card h2, .sec-head h2 { color: #17406f; }
 .bk-form input:focus-visible { outline: 3px solid #1f5ea6; outline-offset: 1px; }
 .bk-form .btn { margin-top: 8px; width: 100%; }
 @media (min-width: 700px) { .bk-slot { flex: 0 0 calc(12.5% - 8px); } .bk-form .btn { width: auto; } .bk-form { max-width: 520px; } }
+
+/* ---- لوگوی جدید داخل دایرهٔ هدر ---- */
+.topbar .brand-mark { display: flex; align-items: center; justify-content: center; }
+.topbar .brand-mark > img { width: 78% !important; height: 78% !important; object-fit: contain; }
